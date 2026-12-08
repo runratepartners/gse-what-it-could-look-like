@@ -75,7 +75,7 @@ h2{font-size:22px;margin:46px 0 4px;letter-spacing:-.01em}h2 span{color:var(--bl
 .who b{display:block;font-size:15px;margin-bottom:4px}.who em{font-style:normal;color:var(--mut);font-size:13px}
 .cap{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
 footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
-@media(max-width:860px){.app{grid-template-columns:1fr}.side{display:none}.tiles,.who{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.lr{grid-template-columns:1.4fr 1fr 90px}.lr .hm{display:none}.tlrow{grid-template-columns:1fr}.scroll{overflow-x:auto}.big{grid-template-columns:1fr}}
+@media(max-width:860px){.dh{grid-template-columns:1fr!important}.line{height:auto;display:flex;flex-direction:column;gap:12px;padding:2px 0}.line:before{left:12px;right:auto;top:10px;bottom:10px;width:4px;height:auto}.dot{position:relative;left:auto!important;top:auto;transform:none;width:auto;display:flex;align-items:center;gap:12px;text-align:left}.dot i{margin:0;flex:none}.dot span{font-size:13px}.tlrow{margin:14px 0}.wrap{padding:28px 16px 48px}h1{font-size:32px}.main{padding:14px}.mh{flex-wrap:wrap;gap:6px}.fr{grid-template-columns:96px 1fr 36px}.lr{grid-template-columns:1fr auto;row-gap:4px}.lr span:nth-child(2){display:none}.lr .btn{grid-column:2;grid-row:1;padding:5px 14px}.lr .pill{justify-self:start}.steps{flex-wrap:wrap}.steps div{flex:1 0 28%}.box .chk{gap:8px}.phone{width:280px}.em-b,.em-h{padding:16px}.who{grid-template-columns:1fr}.app{grid-template-columns:1fr}.side{display:none}.tiles,.who{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.lr{grid-template-columns:1.4fr 1fr 90px}.lr .hm{display:none}.tlrow{grid-template-columns:1fr}.scroll{overflow-x:auto}.big{grid-template-columns:1fr}}
 </style>
 <div class="wrap">
 <div class="eyebrow">For GSE · Ideas, not a proposal</div>
@@ -87,7 +87,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-si
 <p class="lead">Today the first warning comes at day 90. With this, someone reaches out at day 7, 30 and 60, before the file goes cold.</p>
 <div class="frame" style="padding:8px 22px 14px">
 <div class="tlrow"><div class="lab">Today<small>As the Terms read</small></div>
-<div class="line scroll">
+<div class="line">
 <div class="dot" style="left:4%"><i style="background:#0f172a"></i><span>Day 0<br>Sold</span></div>
 <div class="dot" style="left:50%"><i style="background:#f59e0b"></i><span>Day 90<br>First notice</span></div>
 <div class="dot" style="left:96%"><i style="background:#ef4444"></i><span>Day 180<br>On Hold</span></div>
@@ -131,7 +131,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-si
 </div></div></div>
 
 <h2><span>03</span>One client file, and what the client sees</h2>
-<p class="lead">Left: what GSE's team sees. Right: what the client sees on their phone. Same file, so nobody's guessing.</p>
+<p class="lead">What GSE's team sees, and what the client sees on their phone. Same file, so nobody's guessing.</p>
 <div class="two">
 <div class="frame">
 <div class="bar"><i></i><i></i><i></i><div class="url">hq.gse / clients / harbor-point-roofing</div></div>
@@ -139,7 +139,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-si
 <div class="mh"><b>Harbor Point Roofing</b><span class="pill p-r">41 days quiet</span></div>
 <div class="steps"><div class="d">Sold</div><div class="d">Research</div><div class="d">Onboarding</div><div class="c">Collections</div><div>Submit</div><div>Active</div><div>Renew</div></div>
 <div class="prom"><b>Promised on the sales call:</b> SAM plus WOSB, help finding county roofing bids, first bid response by March. Logged by sales, Day 0.</div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+<div class="dh" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
 <div class="box"><div class="t">Documents</div>
 <div class="chk"><span>Business license</span><span class="ok">Received</span></div>
 <div class="chk"><span>Tax return</span><span class="no">Missing</span></div>
