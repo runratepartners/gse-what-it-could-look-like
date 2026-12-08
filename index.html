@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSE: What It Could Look Like</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head><body>
+<style>
+:root{--navy:#13294b;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f4f6fa;--blue:#2563eb;--bl:#eff4ff;--grn:#15803d;--gl:#e8f6ee;--amb:#b45309;--al:#fff4e0;--red:#b91c1c;--rl:#fdecec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);font-size:14px;line-height:1.45}
+.wrap{max-width:1120px;margin:0 auto;padding:36px 24px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700}
+h1{font-size:38px;line-height:1.08;margin:8px 0 8px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:16px;max-width:760px}
+.note{display:inline-block;margin-top:12px;background:var(--al);color:var(--amb);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+h2{font-size:22px;margin:46px 0 4px;letter-spacing:-.01em}h2 span{color:var(--blue);margin-right:8px}
+.lead{color:var(--mut);margin:0 0 16px;font-size:15px}
+.frame{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.07)}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#e2e8f0;display:inline-block}
+.bar .url{margin-left:12px;flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--mut)}
+.app{display:grid;grid-template-columns:190px 1fr;min-height:420px}
+.side{background:var(--navy);color:#cbd5e1;padding:16px 12px;font-size:13px}
+.side .logo{color:#fff;font-weight:800;font-size:16px;margin:0 6px 18px}
+.side div.it{padding:8px 10px;border-radius:8px;margin-bottom:2px}.side div.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.main{padding:18px 20px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mh b{font-size:18px}.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-block}
+.p-r{background:var(--rl);color:var(--red)}.p-a{background:var(--al);color:var(--amb)}.p-g{background:var(--gl);color:var(--grn)}.p-b{background:var(--bl);color:var(--blue)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px}
+.tile .n{font-size:26px;font-weight:800;letter-spacing:-.02em}.tile .l{font-size:12px;color:var(--mut)}
+.tile.r .n{color:var(--red)}.tile.g .n{color:var(--grn)}
+.funnel{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.funnel .t{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.fr{display:grid;grid-template-columns:120px 1fr 46px;align-items:center;gap:8px;margin:5px 0;font-size:12.5px}
+.fr .b{height:14px;border-radius:4px;background:var(--blue)}
+.fr .b.w{background:#f59e0b}.fr .b.s{background:#ef4444}
+.list{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.list .t{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:10px 14px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.lr{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr 90px;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
+.lr:last-child{border-bottom:0}.lr .btn{background:var(--blue);color:#fff;border-radius:8px;text-align:center;font-size:12px;font-weight:700;padding:5px 0}
+.two{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+.steps{display:flex;gap:4px;margin:4px 0 14px}
+.steps div{flex:1;text-align:center;font-size:11px;font-weight:700;padding:7px 2px;border-radius:6px;background:#f1f5f9;color:var(--mut)}
+.steps div.d{background:var(--gl);color:var(--grn)}.steps div.c{background:var(--blue);color:#fff}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.box .t{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.chk{display:flex;justify-content:space-between;padding:4px 0;font-size:13px;border-bottom:1px dashed var(--line)}.chk:last-child{border-bottom:0}
+.ok{color:var(--grn);font-weight:700}.no{color:var(--red);font-weight:700}
+.prom{background:var(--bl);border-left:4px solid var(--blue);padding:10px 12px;font-size:13px;border-radius:0}
+.phone{width:300px;margin:0 auto;background:#0f172a;border-radius:40px;padding:12px;box-shadow:0 14px 34px rgba(15,23,42,.18)}
+.scr{background:#fff;border-radius:30px;overflow:hidden;min-height:560px}
+.ph{background:var(--navy);color:#fff;padding:26px 18px 18px}
+.ph .h{font-size:12px;opacity:.75}.ph .b{font-size:19px;font-weight:800;margin-top:2px}
+.stat{margin:-12px 14px 0;background:#fff;border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.1);padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.pb{padding:14px}
+.prog{margin:10px 0}.prog .r{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.track{height:9px;background:#e2e8f0;border-radius:99px;margin-top:5px;overflow:hidden}.fill{height:100%;background:var(--blue);border-radius:99px}
+.cta{display:block;background:var(--blue);color:#fff;text-align:center;font-weight:700;border-radius:12px;padding:12px;margin-top:14px;font-size:14px}
+.tl{position:relative;margin:8px 0 6px;padding:0 6px}
+.tlrow{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:14px;margin:18px 0}
+.tlrow .lab{font-weight:800;font-size:14px}.tlrow .lab small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.line{position:relative;height:56px}
+.line:before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:4px;background:#e2e8f0}
+.dot{position:absolute;top:10px;transform:translateX(-50%);text-align:center;width:120px}
+.dot i{display:block;width:24px;height:24px;border-radius:50%;margin:0 auto 4px;border:4px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.dot span{font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.25;display:block}
+.email{max-width:620px;margin:0 auto}
+.em-h{background:var(--navy);color:#fff;padding:22px 26px}.em-h .s{font-size:12px;opacity:.7}.em-h .t{font-size:22px;font-weight:800;margin-top:4px}
+.em-b{padding:20px 26px}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.big div{background:var(--bg);border-radius:12px;padding:12px;text-align:center}.big b{display:block;font-size:24px;font-weight:800;color:var(--navy)}.big span{font-size:12px;color:var(--mut)}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.who div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.who b{display:block;font-size:15px;margin-bottom:4px}.who em{font-style:normal;color:var(--mut);font-size:13px}
+.cap{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+@media(max-width:860px){.app{grid-template-columns:1fr}.side{display:none}.tiles,.who{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.lr{grid-template-columns:1.4fr 1fr 90px}.lr .hm{display:none}.tlrow{grid-template-columns:1fr}.scroll{overflow-x:auto}.big{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<div class="eyebrow">For GSE · Ideas, not a proposal</div>
+<h1>What it could look like</h1>
+<div class="sub">Four screens that would follow every client from the day they buy to the day they renew. Built inside GSE's own tools where we can.</div>
+<div class="note">Sample screens. Every name and number below is made up.</div>
+
+<h2><span>01</span>The early alarm</h2>
+<p class="lead">Today the first warning comes at day 90. With this, someone reaches out at day 7, 30 and 60, before the file goes cold.</p>
+<div class="frame" style="padding:8px 22px 14px">
+<div class="tlrow"><div class="lab">Today<small>As the Terms read</small></div>
+<div class="line scroll">
+<div class="dot" style="left:4%"><i style="background:#0f172a"></i><span>Day 0<br>Sold</span></div>
+<div class="dot" style="left:50%"><i style="background:#f59e0b"></i><span>Day 90<br>First notice</span></div>
+<div class="dot" style="left:96%"><i style="background:#ef4444"></i><span>Day 180<br>On Hold</span></div>
+</div></div>
+<div class="tlrow"><div class="lab">With the system<small>Automatic nudges</small></div>
+<div class="line">
+<div class="dot" style="left:4%"><i style="background:#0f172a"></i><span>Day 0<br>Sold + promise logged</span></div>
+<div class="dot" style="left:16%"><i style="background:#2563eb"></i><span>Day 7<br>Welcome call</span></div>
+<div class="dot" style="left:33%"><i style="background:#2563eb"></i><span>Day 30 quiet<br>Text + email</span></div>
+<div class="dot" style="left:50%"><i style="background:#2563eb"></i><span>Day 60 quiet<br>Manager calls</span></div>
+<div class="dot" style="left:96%"><i style="background:#15803d"></i><span>Back on track<br>before day 90</span></div>
+</div></div>
+</div>
+
+<h2><span>02</span>The operations screen</h2>
+<p class="lead">Every client, every stage, and who needs a call today. One screen instead of asking around.</p>
+<div class="frame">
+<div class="bar"><i></i><i></i><i></i><div class="url">hq.gse / operations</div></div>
+<div class="app">
+<div class="side"><div class="logo">GSE HQ</div><div class="it on">Operations</div><div class="it">Clients</div><div class="it">Renewals</div><div class="it">Sales handoffs</div><div class="it">Reports</div></div>
+<div class="main">
+<div class="mh"><b>Operations · this week</b><span class="pill p-b">Sample data</span></div>
+<div class="tiles">
+<div class="tile"><div class="n">1,240</div><div class="l">active clients</div></div>
+<div class="tile"><div class="n">96</div><div class="l">renewals due in 90 days</div></div>
+<div class="tile r"><div class="n">38</div><div class="l">quiet 30+ days</div></div>
+<div class="tile g"><div class="n">61%</div><div class="l">renewed, last 90 days</div></div>
+</div>
+<div class="funnel"><div class="t">Where every client is right now</div>
+<div class="fr"><span>Research</span><div class="b" style="width:34%"></div><b>84</b></div>
+<div class="fr"><span>Onboarding</span><div class="b" style="width:44%"></div><b>110</b></div>
+<div class="fr"><span>Collections</span><div class="b w" style="width:58%"></div><b>146</b></div>
+<div class="fr"><span>Review + submit</span><div class="b" style="width:26%"></div><b>65</b></div>
+<div class="fr"><span>On Hold</span><div class="b s" style="width:12%"></div><b>29</b></div>
+</div>
+<div class="list"><div class="t">Needs a call today</div>
+<div class="lr"><b>Harbor Point Roofing</b><span>Collections</span><span class="hm">Missing: tax docs</span><span class="pill p-r">41 days quiet</span><div class="btn">Call</div></div>
+<div class="lr"><b>Bluewater Janitorial</b><span>Renewal</span><span class="hm">Expires in 22 days</span><span class="pill p-a">Not contacted</span><div class="btn">Call</div></div>
+<div class="lr"><b>Summit Fence Co.</b><span>Onboarding</span><span class="hm">Welcome call not done</span><span class="pill p-a">Day 9</span><div class="btn">Call</div></div>
+</div>
+</div></div></div>
+
+<h2><span>03</span>One client file, and what the client sees</h2>
+<p class="lead">Left: what GSE's team sees. Right: what the client sees on their phone. Same file, so nobody's guessing.</p>
+<div class="two">
+<div class="frame">
+<div class="bar"><i></i><i></i><i></i><div class="url">hq.gse / clients / harbor-point-roofing</div></div>
+<div class="main">
+<div class="mh"><b>Harbor Point Roofing</b><span class="pill p-r">41 days quiet</span></div>
+<div class="steps"><div class="d">Sold</div><div class="d">Research</div><div class="d">Onboarding</div><div class="c">Collections</div><div>Submit</div><div>Active</div><div>Renew</div></div>
+<div class="prom"><b>Promised on the sales call:</b> SAM plus WOSB, help finding county roofing bids, first bid response by March. Logged by sales, Day 0.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+<div class="box"><div class="t">Documents</div>
+<div class="chk"><span>Business license</span><span class="ok">Received</span></div>
+<div class="chk"><span>Tax return</span><span class="no">Missing</span></div>
+<div class="chk"><span>Ownership proof</span><span class="no">Missing</span></div>
+<div class="chk"><span>Capability statement</span><span class="ok">Received</span></div></div>
+<div class="box"><div class="t">Client homework</div>
+<div class="chk"><span>Outreach emails</span><b>62 / 150</b></div>
+<div class="chk"><span>Bid responses</span><b>0 / 3</b></div>
+<div class="chk"><span>Teaming contacts</span><b>8 / 20</b></div>
+<div class="chk"><span>SAM renewal in</span><b>287 days</b></div></div>
+</div>
+<div class="box" style="margin-bottom:0"><div class="t">Next step (automatic)</div>Day 45: text the owner the two missing documents with an upload link. Day 60: account manager calls.</div>
+</div></div>
+<div>
+<div class="phone"><div class="scr">
+<div class="ph"><div class="h">Your GSE progress</div><div class="b">Harbor Point Roofing</div></div>
+<div class="stat"><div><div style="font-size:12px;color:var(--mut)">SAM registration</div><b>In progress</b></div><span class="pill p-b">Step 4 of 6</span></div>
+<div class="pb">
+<div style="background:var(--rl);color:var(--red);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600">2 documents needed to keep moving</div>
+<div style="font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-top:16px">Your part of the guarantee</div>
+<div class="prog"><div class="r"><span>Outreach emails</span><span>62/150</span></div><div class="track"><div class="fill" style="width:41%"></div></div></div>
+<div class="prog"><div class="r"><span>Bid responses</span><span>0/3</span></div><div class="track"><div class="fill" style="width:2%"></div></div></div>
+<div class="prog"><div class="r"><span>Teaming contacts</span><span>8/20</span></div><div class="track"><div class="fill" style="width:40%"></div></div></div>
+<div class="cta">Upload documents</div>
+<div style="text-align:center;font-size:13px;color:var(--blue);font-weight:600;margin-top:12px">Book a call with your specialist</div>
+</div></div></div>
+<div class="cap">The client always knows where they stand and what they owe.</div>
+</div>
+</div>
+
+<h2><span>04</span>The renewal recap</h2>
+<p class="lead">Sent 60 days before renewal. It turns "what did I pay for?" into "look what we did."</p>
+<div class="frame email">
+<div class="em-h"><div class="s">From: Your GSE team</div><div class="t">Your year with GSE, Harbor Point Roofing</div></div>
+<div class="em-b">
+Hi Dana, your SAM registration renews on March 14. Here's what we did together this year:
+<div class="big"><div><b>2</b><span>registrations kept active (SAM, WOSB)</span></div><div><b>47</b><span>bid matches sent to you</span></div><div><b>3</b><span>bids submitted</span></div></div>
+<div class="chk"><span>Renewal handled by GSE, no work for you</span><span class="ok">Included</span></div>
+<div class="chk"><span>Next year: 12 county roofing bids already on the calendar</span><span class="ok">Ready</span></div>
+<div class="cta" style="max-width:260px">Renew for next year</div>
+</div></div>
+
+<h2><span>05</span>Who gets what</h2>
+<div class="who">
+<div><b>Leadership</b><em>More renewals and fewer refunds, in dollars, every month.</em></div>
+<div><b>Operations</b><em>One screen that shows every client, every stage, and who needs a call.</em></div>
+<div><b>Sales and fulfillment</b><em>The promise travels with the file. No more "nobody told me."</em></div>
+<div><b>The client</b><em>Knows where they stand, what they owe, and what they got.</em></div>
+</div>
+
+<footer>Prepared by RunRate Partners · runratepartners.co · December 7, 2026 · Sample screens with made-up names and numbers, to show the idea. Not a quote or a scope.</footer>
+</div>
+</body></html>
